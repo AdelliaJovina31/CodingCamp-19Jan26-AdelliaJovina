@@ -7,20 +7,111 @@
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-</head>
-<body class="justify-items-center align-content-center bg-gray-100">
-    <header>
-        <h1 class="text-2xl font-bold">My To-Do List</h1>
-    </header>
-    <main>
-        <form id="toDoForm" action="">
-            <input type="text" id="taskInput" placeholder="Add a new task..." class="border rounded mr-3">
-            <input type="date" id="dateInput" class="border rounded mr-3">
 
-            <button type="submit" id="addTaskBtn">Add Task</button>
-        </form>
-    </main>
-    <footer>
+    <!-- Material Symbols Outlined CDN -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body class="justify-center min-h-screen flex flex-col items-center">
+    <div class="flex-grow flex items-center justify-center">
+        <div class="border rounded-xl p-15 bg-blue-100">
+            <header class="text-center">
+                <h1 class="text-2xl font-bold">My To-Do List</h1>
+            </header>
+            <main>
+                <form class="grid grid-cols-[1fr_1fr_auto] gap-2 items-center my-4">
+                    <input type="text" id="to-do" class="border rounded px-3 py-2 w-full bg-white" placeholder="Enter a new task" />
+                    <input type="date" id="due-date" class="border rounded px-3 py-2 w-full bg-white" />
+
+                    <button type="button" class="rounded w-10 h-10 flex items-center justify-center bg-blue-500 text-white font-bold" onclick="addToDoList()">
+                        <span class="material-symbols-outlined">
+                            add
+                        </span>
+                    </button>
+                </form>
+
+                <!-- Button Filter & Delete All -->
+                <section>
+                    <div class="flex justify-between items-center my-2">
+                        <button class="rounded w-30 h-10 flex items-center justify-center bg-gray-400 text-white font-bold" onclick="filterToDoList()">Filter</button>
+                        <button class="rounded w-30 h-10 flex items-center justify-center bg-red-400 text-white font-bold" onclick="openDeleteAllModal()">Delete All</button>
+                    </div>
+
+                    <div id="filters" class="hidden mb-4">
+                        <ul class="flex flex-row gap-6 mx-5">
+                            <li><button class="border rounded-2xl basis-3xs w-10 flex items-center justify-center bg-gray-300" onclick="filterToDoByStatus('all')">All</button></li>
+                            <li><button class="border rounded-2xl basis-3xs w-25 flex items-center justify-center bg-gray-300" onclick="filterToDoByStatus('completed')">Completed</button></li>
+                            <li><button class="border rounded-2xl basis-3xs w-20 flex items-center justify-center bg-gray-300" onclick="filterToDoByStatus('pending')">Pending</button></li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Table -->
+                <section>
+                    <table class="w-full border border-collapse rounded-lg overflow-hidden bg-white">
+                        <thead>
+                            <tr>
+                                <th class="border-b px-15 py-2">TASK</th>
+                                <th class="border-b px-7 py-2">DUE DATE</th>
+                                <th class="border-b px-7 py-2">STATUS</th>
+                                <th class="border-b px-7 py-2">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Edit Modal -->
+                <div id="editModal"
+                    class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+
+                    <div class="bg-white rounded-xl p-6 w-96">
+                        <h2 class="text-lg font-bold mb-4">Edit Task</h2>
+
+                        <input type="text" id="edit-task" class="border rounded px-3 py-2 w-full mb-3" />
+                        <input type="date" id="edit-date" class="border rounded px-3 py-2 w-full mb-4" />
+
+                        <div class="flex justify-end gap-2">
+                            <button class="bg-gray-400 text-white px-4 py-2 rounded font-bold" onclick="closeEditModal()">Cancel</button>
+                            <button class="bg-blue-500 text-white px-4 py-2 rounded font-bold" onclick="saveEdit()">Save</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delete Modal -->
+                <div id="deleteModal"
+                    class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+
+                    <div class="bg-white rounded-xl p-6 w-96">
+                        <h2 class="text-lg font-bold mb-4">Delete Task</h2>
+                        <p class="mb-4">Are you sure you want to delete this task?</p>
+
+                        <div class="flex justify-end gap-2">
+                            <button class="bg-gray-400 text-white px-4 py-2 rounded font-bold" onclick="closeDeleteModal()">No</button>
+                            <button class="bg-red-400 text-white px-4 py-2 rounded font-bold" onclick="deleteToDo()">Yes</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delete All Task Modal -->
+                <div id="deleteAllModal"
+                    class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+
+                    <div class="bg-white rounded-xl p-6 w-96">
+                        <h2 class="text-lg font-bold mb-4">Delete All Tasks</h2>
+                        <p class="mb-4">Are you sure you want to delete all tasks?</p>
+
+                        <div class="flex justify-end gap-2">
+                            <button class="bg-gray-400 text-white px-4 py-2 rounded font-bold" onclick="closeDeleteAllModal()">No</button>
+                            <button class="bg-red-400 text-white px-4 py-2 rounded font-bold" onclick="deleteToDoList()">Yes</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <footer class="mt-auto py-4 text-sm text-gray-500">
         <p>&copy; 2026 Adellia Jovina</p>
     </footer>
 
